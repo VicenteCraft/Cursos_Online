@@ -1,10 +1,26 @@
-# Academia Online
+                                                             
+ .*************                                                                 
+ .*************                                                                 
+ .*******   ***   @@@@@@@@@   +@@@@@@@@@.   #@@@@@@@:  @@@@@@@@@   .@@@@@@@@@   
+ .*******   ***   @@@    @@@          @@@  @@@=               @@@  .@@.    @@@  
+ .*******   ***   @@@    @@@  .@@@@@@@@@@  @@@         @@@@@@@@@@  .@@.    @@@: 
+ .*******   ***   @@@    @@@  @@@     @@@  @@@        @@@     @@@  .@@.    @@@  
+ .*******   ***   @@@    @@@  @@@@@@@@@@@   @@@@@@@@: @@@@@@@@@@@  .@@@@@@@@@.  
+                                                                   .@@.         
+                                                                   .@@.         
+Evaluación Número 3: CRUD y Seguridad en Python
+Plataforma de cursos online 
+realizado por: Benjamín Monsalve, Cristóbal Vásquez y Vicente Galvez
+Docente: Erick Bailey Rebolledo
+Institución: Inacap
+Asignatura: Programación Orientada a Objeto Seguro
+Sección: IEC-N2-C2
 
-Proyecto de **Programación Orientada a Objetos en Python**, basado en la organización del proyecto de biblioteca de la carpeta `IEC_N2_C2_POO-main` y adaptado a la gestión de cursos online.
+
 
 La aplicación funciona mediante **menús de consola** y guarda los datos en una base de datos usando el ORM **Peewee**.
 
-## Funcionalidades
+--Funcionalidades--
 
 - Inicio de sesión de administración y cambio de contraseña.
 - Registro, listado, edición y habilitación/deshabilitación de estudiantes e instructores.
@@ -17,35 +33,37 @@ La aplicación funciona mediante **menús de consola** y guarda los datos en una
 - Consulta de inscripciones por estudiante y resumen general de la academia.
 - Persistencia automática en SQLite y configuración opcional de MySQL.
 
-## Requisitos e instalación
+--Requisitos e instalación--
 
-Necesitas Python 3.10 o superior. Abre una terminal dentro de `Cursos_Online` y ejecuta:
+Se requiere Python 3.10 o superior y se recomienda abrir el programa mediante una terminal como "CMD" dentro de `Cursos_Online`
+Para ejecutar, copiando la dirección de la carpeta y pegándola en la terminal:
 
-```powershell
+powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
 
-También puedes instalar las dependencias en tu entorno Python actual:
+También se puede instalar las dependencias en el entorno Python actual:
 
 ```powershell
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-### Acceso inicial
+--Acceso inicial--
 
 | Campo | Valor |
 | --- | --- |
 | Usuario | `admin` |
 | Contraseña | `Admin123!` |
 
-Las contraseñas se almacenan como hashes PBKDF2 con sal. Puedes cambiar la contraseña en la opción **6** del menú principal.
+Las contraseñas se almacenan como hashes PBKDF2 con sal. Se puede cambiar la contraseña en la opción **6** del menú principal.
 
-En la primera ejecución se crean las tablas, el administrador, una instructora y dos cursos de ejemplo. Los ejemplos no se vuelven a insertar en los siguientes inicios. La base de datos `cursos_online.db` se guarda dentro de la carpeta del proyecto, independientemente de desde dónde ejecutes `main.py`.
+En la primera ejecución se crean las tablas, el administrador, una instructora y dos cursos de ejemplo. Los ejemplos no se vuelven a insertar en los siguientes inicios. 
+La base de datos `cursos_online.db` se guarda dentro de la carpeta del proyecto, independientemente de desde dónde ejecutes `main.py`.
 
-## Ejemplo de uso
+"Ejemplo de uso"
 
 1. Inicia sesión con el administrador.
 2. En **Gestionar estudiantes → Registrar**, ingresa un nombre y correo.
@@ -56,7 +74,7 @@ En la primera ejecución se crean las tablas, el administrador, una instructora 
 
 En los formularios de edición, presiona Enter para conservar un valor. La opción **0** permite volver al menú anterior o salir.
 
-## Estructura por capas
+--Estructura por capas de la aplicación--
 
 ```text
 Cursos_Online/
@@ -74,7 +92,7 @@ Cursos_Online/
 └── tests/                     # Pruebas de integración en memoria
 ```
 
-### Programación orientada a objetos
+--Programación orientada a objetos--
 
 - **Herencia:** `Estudiante` e `Instructor` heredan los atributos comunes de `Persona`; las entidades persistentes derivan de `ModeloBase`.
 - **Polimorfismo:** ambos tipos de persona implementan `descripcion()` con un comportamiento propio.
@@ -83,7 +101,7 @@ Cursos_Online/
 
 `Persona` se utiliza como clase base; se crean tablas independientes para estudiantes e instructores.
 
-### Reglas principales
+--Reglas principales--
 
 - Los correos deben tener formato válido y ser únicos dentro de cada tipo de persona.
 - Los títulos de cursos son únicos; duración y cupos deben ser enteros mayores que cero.
