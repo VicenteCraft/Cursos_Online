@@ -1,10 +1,10 @@
 from peewee import AutoField, BooleanField, CharField, DecimalField, ForeignKeyField, IntegerField
 
-from datos.modelos.base import ModeloBase
+from datos.model_base import ModelBase
 from datos.modelos.persona import Instructor
 
 
-class Curso(ModeloBase):
+class Curso(ModelBase):
     id = AutoField()
     titulo = CharField(max_length=150, unique=True)
     descripcion = CharField(max_length=150)
@@ -14,5 +14,5 @@ class Curso(ModeloBase):
     cupos = IntegerField()
     habilitado = BooleanField(default=True)
 
-    class Meta:
+    class Meta:  # type: ignore[override]
         table_name = 'cursos'

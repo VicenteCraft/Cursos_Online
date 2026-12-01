@@ -38,7 +38,10 @@ class AcademiaTest(unittest.TestCase):
         usuario = crear_usuario('admin', 'Admin123!')
         self.assertIsNone(autenticar_usuario('admin', 'incorrecta'))
         self.assertIsNone(autenticar_usuario('desconocido', 'Admin123!'))
-        self.assertEqual(autenticar_usuario('admin', 'Admin123!').id, usuario.id)
+        autenticado = autenticar_usuario('admin', 'Admin123!')
+        self.assertIsNotNone(autenticado)
+        assert autenticado is not None
+        self.assertEqual(autenticado.id, usuario.id)
         self.assertNotEqual(usuario.password_hash, 'Admin123!')
         cambiar_contrasenia(usuario, 'Admin123!', 'OtraClave123!')
         self.assertIsNone(autenticar_usuario('admin', 'Admin123!'))

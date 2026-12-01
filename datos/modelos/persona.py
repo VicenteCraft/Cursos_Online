@@ -2,10 +2,10 @@ from datetime import datetime
 
 from peewee import AutoField, BooleanField, CharField, DateTimeField
 
-from datos.modelos.base import ModeloBase
+from datos.model_base import ModelBase
 
 
-class Persona(ModeloBase):
+class Persona(ModelBase):
     id = AutoField()
     nombre = CharField(max_length=150)
     correo = CharField(max_length=150, unique=True)
@@ -20,7 +20,7 @@ class Estudiante(Persona):
     def descripcion(self):
         return f'Estudiante: {self.nombre}'
 
-    class Meta:
+    class Meta:  # type: ignore[override]
         table_name = 'estudiantes'
 
 
@@ -30,5 +30,5 @@ class Instructor(Persona):
     def descripcion(self):
         return f'Instructor: {self.nombre} ({self.especialidad})'
 
-    class Meta:
+    class Meta:  # type: ignore[override]
         table_name = 'instructores'

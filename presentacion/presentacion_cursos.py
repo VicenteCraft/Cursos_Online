@@ -25,7 +25,7 @@ def formulario_curso(editar=False):
     titulo = pedir_campo('Título', curso.titulo if curso else None)
     descripcion = pedir_campo('Descripción', curso.descripcion if curso else None)
     mostrar_personas(Instructor)
-    instructor_id = pedir_campo('ID del instructor', curso.instructor_id if curso else None)
+    instructor_id = pedir_campo('ID del instructor', curso.instructor.id if curso else None)
     duracion = pedir_campo('Duración en horas', curso.duracion_horas if curso else None)
     precio = pedir_campo('Precio en CLP (0 para gratuito)', curso.precio if curso else None)
     cupos = pedir_campo('Cupos totales', curso.cupos if curso else None)

@@ -1,12 +1,13 @@
-from peewee import AutoField, CharField
+from peewee import AutoField, BooleanField, CharField
 
-from datos.modelos.base import ModeloBase
+from datos.model_base import ModelBase
 
 
-class Usuario(ModeloBase):
+class Usuario(ModelBase):
     id = AutoField()
     nombre = CharField(max_length=150, unique=True)
-    password_hash = CharField(max_length=200)
+    password_hash = CharField(max_length=150)
+    habilitado = BooleanField(default=True)
 
-    class Meta:
+    class Meta:  # type: ignore[override]
         table_name = 'usuarios'

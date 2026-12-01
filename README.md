@@ -10,7 +10,13 @@ Sección: IEC-N2-C2
 
 La aplicación funciona mediante **menús de consola** y guarda los datos en una base de datos usando el ORM **Peewee**.
 
---Funcionalidades--
+
+## Integrantes
+Vicente Galvez
+Cristobal Vasquez
+Benjamin Monsalve
+## Funcionalidades
+
 
 - Inicio de sesión de administración y cambio de contraseña.
 - Registro, listado, edición y habilitación/deshabilitación de estudiantes e instructores.
@@ -23,7 +29,19 @@ La aplicación funciona mediante **menús de consola** y guarda los datos en una
 - Consulta de inscripciones por estudiante y resumen general de la academia.
 - Persistencia automática en SQLite y configuración opcional de MySQL.
 
---Requisitos e instalación--
+
+
+## Dependencias
+- Python 3.10 o superior
+- Peewee >=3.17,<5 — ORM y persistencia
+- PrettyTable >=3.10,<4 — tablas en consola
+- python-decouple >=3.8,<4 — configuración por `.env`
+- PyMySQL >=1.1,<2 — conexión MySQL opcional
+- bcrypt >=4.0,<5 — hash de contraseñas
+- maskpass >=0.3.7 — ocultar contraseñas en consola
+
+## Requisitos e instalación
+
 
 Se requiere Python 3.10 o superior y se recomienda abrir el programa mediante una terminal como "CMD" dentro de `Cursos_Online`
 Para ejecutar, copiando la dirección de la carpeta y pegándola en la terminal:

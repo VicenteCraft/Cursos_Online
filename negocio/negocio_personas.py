@@ -1,4 +1,5 @@
 from peewee import IntegrityError
+from typing import cast
 
 from auxiliares.validaciones import texto_obligatorio, validar_correo
 from datos.modelos.persona import Estudiante, Instructor
@@ -14,7 +15,7 @@ def guardar_datos_persona(modelo, nombre, correo, especialidad=None, identificad
     persona.nombre = texto_obligatorio(nombre, 'nombre')
     persona.correo = validar_correo(correo)
     if modelo is Instructor:
-        persona.especialidad = texto_obligatorio(especialidad or '', 'especialidad')
+        cast(Instructor, persona).especialidad = texto_obligatorio(especialidad or '', 'especialidad')
     try:
         return guardar_persona(persona)
     except IntegrityError:

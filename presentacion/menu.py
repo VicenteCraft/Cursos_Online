@@ -3,8 +3,9 @@ from datos.modelos import Curso, Estudiante, Inscripcion, Instructor
 from presentacion.presentacion_cursos import menu_cursos
 from presentacion.presentacion_inscripciones import menu_inscripciones
 from presentacion.presentacion_personas import menu_personas
-from presentacion.presentacion_usuarios import presentar_cambio_contrasenia
+from presentacion.presentacion_usuarios import menu_usuarios, presentar_cambio_contrasenia
 from presentacion.utilidades import ejecutar_accion, mostrar_tabla
+
 
 
 def mostrar_resumen():
@@ -26,6 +27,7 @@ def menu_principal(usuario):
         '4': ('Gestionar inscripciones y progreso', menu_inscripciones),
         '5': ('Ver resumen de la academia', mostrar_resumen),
         '6': ('Cambiar contraseña', lambda: presentar_cambio_contrasenia(usuario)),
+        '7': ('Gestionar usuarios', menu_usuarios),
     }
     while True:
         print(f'\n=== {nombre_app} {version_app} ===')
